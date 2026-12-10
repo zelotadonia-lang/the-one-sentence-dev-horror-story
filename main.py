@@ -1,4 +1,4 @@
-"""Emit the one-sentence dev horror story entry to /output/entry.txt."""
+"""Write the one-sentence dev horror story entry to /output/entry.txt."""
 
 from pathlib import Path
 
