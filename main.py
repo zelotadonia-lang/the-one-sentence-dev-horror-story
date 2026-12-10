@@ -1,12 +1,21 @@
-import os
+"""Emit the one-sentence dev horror story entry to /output/entry.txt."""
 
-TEXT = "The backup job ran every night at 2 a.m. for four years; last night it ran for the first time, because the previous four years it had been backing up an empty folder."
+from pathlib import Path
 
-def main():
-    os.makedirs("/output", exist_ok=True)
-    with open("/output/entry.txt", "w", encoding="utf-8") as f:
-        f.write(TEXT)
-    os.chmod("/output/entry.txt", 0o644)
+ENTRY = (
+    "The backup job ran every night at 2 a.m. for four years; "
+    "last night it ran for the first time, because the previous "
+    "four years it had been backing up an empty folder."
+)
+
+DESTINATION = Path("/output/entry.txt")
+
+
+def emit():
+    DESTINATION.parent.mkdir(parents=True, exist_ok=True)
+    DESTINATION.write_text(ENTRY, encoding="utf-8")
+    DESTINATION.chmod(0o644)
+
 
 if __name__ == "__main__":
-    main()
+    emit()
